@@ -118,8 +118,13 @@ function dataUrlToBytes(dataUrl: string): Uint8Array {
   return bytes
 }
 
+function fontUrl(path: string): string {
+  const relative = path.replace(/^\/+/, '')
+  return `${import.meta.env.BASE_URL}${relative}`
+}
+
 async function loadFontBytes(path: string): Promise<ArrayBuffer> {
-  const response = await fetch(path)
+  const response = await fetch(fontUrl(path))
   if (!response.ok) {
     throw new Error('Het lettertype kon niet worden geladen.')
   }
