@@ -125,6 +125,7 @@ export function createInitialState(date = new Date()): FormState {
     referentFunctie: '',
     referentTelefoon: '',
     referentBereikbaar: '',
+    includeReferent: true,
     idVoor: null,
     idAchter: null,
     bankpas: null,

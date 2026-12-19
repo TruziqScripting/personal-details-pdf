@@ -372,6 +372,10 @@ button {
   cursor: pointer;
 }
 
+.referent-toggle {
+  margin-bottom: 18px;
+}
+
 .toggle input {
   appearance: none;
   width: 18px;

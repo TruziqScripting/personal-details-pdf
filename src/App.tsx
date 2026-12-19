@@ -111,11 +111,15 @@ export default function App() {
       state.paspoortnummer,
       state.iban,
       state.kledingmaat,
-      state.referentNaam,
-      state.referentFunctie,
-      state.referentTelefoon,
-      state.referentBereikbaar,
     ]
+    if (state.includeReferent) {
+      values.push(
+        state.referentNaam,
+        state.referentFunctie,
+        state.referentTelefoon,
+        state.referentBereikbaar,
+      )
+    }
     return values.filter((value) => value.trim()).length
   }, [state])
 
@@ -326,42 +330,58 @@ export default function App() {
               <span>02</span>
               <h2>Referent</h2>
             </div>
-            <div className="field-grid">
-              <TextField
-                id="referentNaam"
-                label="Naam"
-                value={state.referentNaam}
-                placeholder="Naam van de referent"
-                autoComplete="off"
-                onChange={(value) => updateText('referentNaam', value)}
+            <label className="toggle referent-toggle">
+              <input
+                type="checkbox"
+                checked={state.includeReferent}
+                data-testid="referent-toggle"
+                onChange={(event) =>
+                  setState((current) => ({ ...current, includeReferent: event.target.checked }))
+                }
               />
-              <TextField
-                id="referentFunctie"
-                label="Functie"
-                value={state.referentFunctie}
-                placeholder="Leidinggevende"
-                autoComplete="organization-title"
-                onChange={(value) => updateText('referentFunctie', value)}
-              />
-              <TextField
-                id="referentTelefoon"
-                label="Telefoonnummer"
-                value={state.referentTelefoon}
-                placeholder="06 12345678"
-                type="tel"
-                inputMode="tel"
-                autoComplete="off"
-                onChange={(value) => updateText('referentTelefoon', value)}
-              />
-              <TextField
-                id="referentBereikbaar"
-                label="Wanneer te bereiken"
-                value={state.referentBereikbaar}
-                placeholder="Werkdagen 09:00–17:00"
-                autoComplete="off"
-                onChange={(value) => updateText('referentBereikbaar', value)}
-              />
-            </div>
+              <span>
+                <strong>Referent opnemen</strong>
+                <em>Standaard aan. Zet uit om de referent weg te laten uit het voorbeeld en de pdf.</em>
+              </span>
+            </label>
+            {state.includeReferent ? (
+              <div className="field-grid">
+                <TextField
+                  id="referentNaam"
+                  label="Naam"
+                  value={state.referentNaam}
+                  placeholder="Naam van de referent"
+                  autoComplete="off"
+                  onChange={(value) => updateText('referentNaam', value)}
+                />
+                <TextField
+                  id="referentFunctie"
+                  label="Functie"
+                  value={state.referentFunctie}
+                  placeholder="Leidinggevende"
+                  autoComplete="organization-title"
+                  onChange={(value) => updateText('referentFunctie', value)}
+                />
+                <TextField
+                  id="referentTelefoon"
+                  label="Telefoonnummer"
+                  value={state.referentTelefoon}
+                  placeholder="06 12345678"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="off"
+                  onChange={(value) => updateText('referentTelefoon', value)}
+                />
+                <TextField
+                  id="referentBereikbaar"
+                  label="Wanneer te bereiken"
+                  value={state.referentBereikbaar}
+                  placeholder="Werkdagen 09:00–17:00"
+                  autoComplete="off"
+                  onChange={(value) => updateText('referentBereikbaar', value)}
+                />
+              </div>
+            ) : null}
           </section>
 
           <section className="form-section">

@@ -29,6 +29,7 @@ export type FormState = {
   referentFunctie: string
   referentTelefoon: string
   referentBereikbaar: string
+  includeReferent: boolean
   idVoor: PhotoRecord | null
   idAchter: PhotoRecord | null
   bankpas: PhotoRecord | null
@@ -47,4 +48,5 @@ export type TextFieldKey = Exclude<
   | 'watermarkText'
   | 'watermarkTouched'
   | 'includeEmptyAttachments'
+  | 'includeReferent'
 >

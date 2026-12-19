@@ -104,19 +104,21 @@ export function DocumentPreview({ state, photos }: DocumentPreviewProps) {
               </div>
             </div>
 
-            <section className="sheet-referent">
-              <h3>Referent</h3>
-              <div className="sheet-columns">
-                <div>
-                  <SheetField label={REFERENT_FIELDS[0].label} value={fieldDisplay(state, REFERENT_FIELDS[0].key)} />
-                  <SheetField label={REFERENT_FIELDS[2].label} value={fieldDisplay(state, REFERENT_FIELDS[2].key)} />
+            {state.includeReferent ? (
+              <section className="sheet-referent">
+                <h3>Referent</h3>
+                <div className="sheet-columns">
+                  <div>
+                    <SheetField label={REFERENT_FIELDS[0].label} value={fieldDisplay(state, REFERENT_FIELDS[0].key)} />
+                    <SheetField label={REFERENT_FIELDS[2].label} value={fieldDisplay(state, REFERENT_FIELDS[2].key)} />
+                  </div>
+                  <div>
+                    <SheetField label={REFERENT_FIELDS[1].label} value={fieldDisplay(state, REFERENT_FIELDS[1].key)} />
+                    <SheetField label={REFERENT_FIELDS[3].label} value={fieldDisplay(state, REFERENT_FIELDS[3].key)} />
+                  </div>
                 </div>
-                <div>
-                  <SheetField label={REFERENT_FIELDS[1].label} value={fieldDisplay(state, REFERENT_FIELDS[1].key)} />
-                  <SheetField label={REFERENT_FIELDS[3].label} value={fieldDisplay(state, REFERENT_FIELDS[3].key)} />
-                </div>
-              </div>
-            </section>
+              </section>
+            ) : null}
 
             <p className="sheet-note">Controleer de gegevens voordat u dit document deelt of print.</p>
             <footer className="sheet-footer">

@@ -319,27 +319,31 @@ function drawPageOne(page: PDFPage, fonts: Fonts, state: FormState, dateLabel: s
     rowTop = Math.max(nextLeft, nextRight)
   }
 
-  top = rowTop + mm(4)
-  drawHairline(page, left, top, PAGE_W - mm(32), RULE, 0.9)
-  top += mm(7)
-  drawTracked(page, 'REFERENT', left, top, 8, fonts.semibold, 1.15, BLACK)
-  top += mm(8)
+  if (state.includeReferent) {
+    top = rowTop + mm(4)
+    drawHairline(page, left, top, PAGE_W - mm(32), RULE, 0.9)
+    top += mm(7)
+    drawTracked(page, 'REFERENT', left, top, 8, fonts.semibold, 1.15, BLACK)
+    top += mm(8)
 
-  const referent = [
-    { label: 'Naam', value: fieldDisplay(state, 'referentNaam') },
-    { label: 'Functie', value: fieldDisplay(state, 'referentFunctie') },
-    { label: 'Telefoonnummer', value: fieldDisplay(state, 'referentTelefoon') },
-    { label: 'Wanneer te bereiken', value: fieldDisplay(state, 'referentBereikbaar') },
-  ]
+    const referent = [
+      { label: 'Naam', value: fieldDisplay(state, 'referentNaam') },
+      { label: 'Functie', value: fieldDisplay(state, 'referentFunctie') },
+      { label: 'Telefoonnummer', value: fieldDisplay(state, 'referentTelefoon') },
+      { label: 'Wanneer te bereiken', value: fieldDisplay(state, 'referentBereikbaar') },
+    ]
 
-  let refLeft = top
-  let refRight = top
-  refLeft = drawField(page, fonts, left, refLeft, colW, referent[0].label, referent[0].value)
-  refRight = drawField(page, fonts, rightX, refRight, colW, referent[1].label, referent[1].value)
-  refLeft = drawField(page, fonts, left, refLeft, colW, referent[2].label, referent[2].value)
-  refRight = drawField(page, fonts, rightX, refRight, colW, referent[3].label, referent[3].value)
+    let refLeft = top
+    let refRight = top
+    refLeft = drawField(page, fonts, left, refLeft, colW, referent[0].label, referent[0].value)
+    refRight = drawField(page, fonts, rightX, refRight, colW, referent[1].label, referent[1].value)
+    refLeft = drawField(page, fonts, left, refLeft, colW, referent[2].label, referent[2].value)
+    refRight = drawField(page, fonts, rightX, refRight, colW, referent[3].label, referent[3].value)
 
-  top = Math.max(refLeft, refRight) + mm(6)
+    top = Math.max(refLeft, refRight) + mm(6)
+  } else {
+    top = rowTop + mm(6)
+  }
   page.drawText('Controleer de gegevens voordat u dit document deelt of print.', {
     x: left,
     y: baselineFromTop(top, 8),
